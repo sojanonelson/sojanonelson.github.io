@@ -1,9 +1,168 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 html {
   scroll-behavior: smooth;
+}
+
+/* ---- Design tokens ---- */
+:root {
+  --paper: #f3f4f6;
+  --paper-2: #e8eaee;
+  --ink: #0f1219;
+  --muted: #555b69;
+  --line: #d3d7de;
+  --build: #2347ff;
+  --accent: var(--build);
+}
+
+.site {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+}
+
+.site ::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Width axis presets */
+.wd-wide { font-variation-settings: "wdth" 125; }
+.wd-tight { font-variation-settings: "wdth" 62; }
+.wd-mid { font-variation-settings: "wdth" 88; }
+
+.hero-name {
+  font-variation-settings: "wdth" 125;
+  transition: font-variation-settings 0.7s cubic-bezier(0.7, 0, 0.2, 1), letter-spacing 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+  letter-spacing: -0.035em;
+}
+
+.accent-t { color: var(--accent); transition: color 0.5s ease; }
+.accent-bg { background: var(--accent); transition: background-color 0.5s ease; }
+.accent-bd { border-color: var(--accent); transition: border-color 0.5s ease; }
+
+/* ---- First-visit intro (about 1.9s) ---- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  animation: intro-lift 0.75s cubic-bezier(0.8, 0, 0.2, 1) 1.15s forwards;
+}
+.intro-inner { width: min(88vw, 980px); }
+.intro-name {
+  font-variation-settings: "wdth" 62;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  animation: intro-widen 0.95s cubic-bezier(0.7, 0, 0.2, 1) 0.1s forwards;
+}
+.intro-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: intro-draw 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.15s forwards;
+}
+
+@keyframes intro-widen {
+  to { font-variation-settings: "wdth" 125; letter-spacing: -0.035em; }
+}
+@keyframes intro-draw { to { transform: scaleX(1); } }
+@keyframes intro-fade { to { opacity: 1; } }
+@keyframes intro-lift {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+
+/* Hero name waits for the intro to lift before it rises */
+html:not(.no-intro) .rise { animation-delay: 1.35s; }
+
+html.no-intro .intro { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  html:not(.no-intro) .rise { animation-delay: 0s; }
+}
+
+/* Navbar: floating bar that lifts once you scroll */
+.nav-shell {
+  background: rgb(255 255 255 / 0.72);
+  border-color: var(--line);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+}
+.nav-raised {
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 10px 30px -12px rgb(15 18 25 / 0.25);
+}
+.accent-tint {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  transition: background-color 0.5s ease;
+}
+
+/* Portrait: natural photo, no color effect */
+.portrait {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+/* One load moment: the name rises in */
+@keyframes rise {
+  from { transform: translateY(0.35em); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  .hero-name, .accent-t, .accent-bg, .accent-bd, .portrait { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---- Christmas edition (auto on 1 Dec – 6 Jan) ---- */
+/* Christmas cursors: a different one per section, a star on clickable things */
+html.xmas body       { cursor: url(/assets/cursor/xmas/tree.svg) 2 2, auto; }
+html.xmas #home      { cursor: url(/assets/cursor/xmas/tree.svg) 2 2, auto; }
+html.xmas #about     { cursor: url(/assets/cursor/xmas/snowflake.svg) 2 2, auto; }
+html.xmas #projects  { cursor: url(/assets/cursor/xmas/gift.svg) 2 2, auto; }
+html.xmas #contact   { cursor: url(/assets/cursor/xmas/bell.svg) 2 2, auto; }
+html.xmas #career    { cursor: url(/assets/cursor/xmas/cane.svg) 2 2, auto; }
+html.xmas a,
+html.xmas button,
+html.xmas [role="button"],
+html.xmas .cursor-pointer,
+html.xmas .cursor-pointer * { cursor: url(/assets/cursor/xmas/star.svg) 2 2, pointer; }
+html.xmas input,
+html.xmas textarea  { cursor: text; }
+
+/* Small sparkle where the user clicks */
+.xmas-spark {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  animation: xmas-spark 0.7s ease-out forwards;
+}
+
+@keyframes xmas-spark {
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.4) rotate(120deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-spark { display: none; }
 }
