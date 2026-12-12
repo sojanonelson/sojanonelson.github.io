@@ -7,7 +7,7 @@ import { ScrollTilt, WidthHeading } from "./Motion";
 const clientWork = [
   {
     name: "Persona Gifts",
-    image: "/assets/project/PersonaGifts.png",
+    image: "/assets/project/PersonaGifts.webp",
     summary:
       "UK store for personalised gifts and prints. Customers design their own product before they order it.",
     stack: ["React", "Node.js", "MongoDB", "Stripe"],
@@ -15,7 +15,7 @@ const clientWork = [
   },
   {
     name: "Kasavu Aalayam",
-    image: "/assets/project/Ecom.png",
+    image: "/assets/project/Ecom.webp",
     summary:
       "Online store for traditional and contemporary Indian ethnic wear, with worldwide shipping and secure checkout.",
     stack: ["React", "Node.js", "MongoDB"],
@@ -26,38 +26,38 @@ const clientWork = [
 const personal = [
   {
     name: "ChordBeats",
-    image: "/assets/project/chordbeat.png",
+    image: "/assets/project/chordbeat.webp",
     summary: "Browser music studio for making beats with virtual instruments.",
     stack: ["React", "Express", "MongoDB"],
     link: "https://chordbeat.vercel.app",
   },
   {
     name: "Lunchify",
-    image: "/assets/project/Lunchify.png",
+    image: "/assets/project/Lunchify.webp",
     summary: "Lunch ordering for teams and institutions.",
     stack: ["React", "Node.js", "MongoDB"],
   },
   {
     name: "Voice assistant",
-    image: "/assets/project/Lara.jpg",
+    image: "/assets/project/Lara.webp",
     summary: "Desktop assistant that opens apps and sets reminders by voice.",
     stack: ["Python", "TensorFlow", "Eel"],
   },
   {
     name: "Online learning platform",
-    image: "/assets/project/OnlineLearn.jpg",
+    image: "/assets/project/OnlineLearn.webp",
     summary: "Courses with video streaming and quizzes.",
     stack: ["React", "Node.js", "Firebase"],
   },
   {
     name: "Spotify clone",
-    image: "/assets/project/spotify.png",
+    image: "/assets/project/spotify.webp",
     summary: "Playlists, search and playback on the Spotify API.",
     stack: ["MERN", "Spotify API"],
   },
   {
     name: "Earlier portfolio",
-    image: "/assets/project/Portfolio.png",
+    image: "/assets/project/Portfolio.webp",
     summary: "The site before this one.",
     stack: ["React", "CSS"],
     link: "https://sojanonelson.github.io/myportfolio",
@@ -84,6 +84,10 @@ const ClientCase = ({ p, flip }) => (
       <img
         src={p.image}
         alt={`${p.name} home page`}
+        width={1400}
+        height={670}
+        loading="lazy"
+        decoding="async"
         className="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
       />
     </a>
@@ -167,6 +171,10 @@ const Project = () => {
                     key={current.image}
                     src={current.image}
                     alt={`${current.name} screenshot`}
+                    width={1400}
+                    height={670}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full aspect-[4/3] object-cover object-top"
                   />
                 </div>

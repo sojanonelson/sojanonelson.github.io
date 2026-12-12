@@ -77,7 +77,7 @@ const Home = () => (
               style={{ transform: "translate3d(14px, 14px, -40px)" }}
             />
             <div className="portrait aspect-[4/5] w-full rounded-[2px]" style={{ transform: "translateZ(24px)" }}>
-              <img src="/assets/profile.webp" alt="Portrait of Sojan O Nelson" className="w-full h-full object-cover" />
+              <img src="/assets/profile-900.webp" alt="Portrait of Sojan O Nelson" width={900} height={900} fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
             </div>
           </Tilt>
           <figcaption className="mt-5 text-sm text-[var(--muted)]">

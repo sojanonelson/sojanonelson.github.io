@@ -32,6 +32,9 @@ const DevFestMark = () => {
           <img
             src={DEVFEST_LOGO}
             alt="Google Developer Groups logo"
+            width={313}
+            height={152}
+            loading="lazy"
             className="h-9 w-auto"
             onError={() => setFailed(true)}
           />

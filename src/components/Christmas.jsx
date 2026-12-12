@@ -17,7 +17,7 @@ export const useChristmas = () => {
 // Colors for the click sparkle.
 const LIGHT_COLORS = ["#ef4444", "#22c55e", "#facc15", "#3b82f6"];
 
-// Turns on the themed cursors (CSS in globals.css) and a small sparkle on click.
+// Small sparkle on click during the season. The cursor stays the normal system cursor.
 export const ChristmasCursor = () => {
   const on = useChristmas();
 

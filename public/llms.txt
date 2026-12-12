@@ -130,4 +130,4 @@ Sojan bridges the gap between offensive cybersecurity and software engineering. 
 - **Email**: mailto:sojanonelson54@gmail.com
 - **YouTube**: [https://www.youtube.com/@CodeBrotherIn](https://www.youtube.com/@CodeBrotherIn)
 - **TryHackMe Badge**: [https://tryhackme.com/api/v2/badges/public-profile?userPublicId=112534](https://tryhackme.com/api/v2/badges/public-profile?userPublicId=112534)
-- **Resume Download**: [Google Docs Resume Link](https://docs.google.com/document/d/1aMGu3FBezIBM2-T47pFsjeAevgu1P8yl/edit?usp=drivesdk&ouid=115256666664453497913&rtpof=true&sd=true)
+- **Resume Download**: [Resume (PDF)](https://sojanonelson.github.io/sojanonelson.pdf)

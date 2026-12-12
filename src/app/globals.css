@@ -181,21 +181,6 @@ html.no-intro .intro { display: none; }
 }
 
 /* ---- Christmas edition (auto on 1 Dec – 6 Jan) ---- */
-/* Christmas cursors: a different one per section, a star on clickable things */
-html.xmas body       { cursor: url(/assets/cursor/xmas/tree.svg) 2 2, auto; }
-html.xmas #home      { cursor: url(/assets/cursor/xmas/tree.svg) 2 2, auto; }
-html.xmas #about     { cursor: url(/assets/cursor/xmas/snowflake.svg) 2 2, auto; }
-html.xmas #projects  { cursor: url(/assets/cursor/xmas/gift.svg) 2 2, auto; }
-html.xmas #contact   { cursor: url(/assets/cursor/xmas/bell.svg) 2 2, auto; }
-html.xmas #career    { cursor: url(/assets/cursor/xmas/cane.svg) 2 2, auto; }
-html.xmas a,
-html.xmas button,
-html.xmas [role="button"],
-html.xmas .cursor-pointer,
-html.xmas .cursor-pointer * { cursor: url(/assets/cursor/xmas/star.svg) 2 2, pointer; }
-html.xmas input,
-html.xmas textarea  { cursor: text; }
-
 /* Small sparkle where the user clicks */
 .xmas-spark {
   position: fixed;
@@ -216,4 +201,15 @@ html.xmas textarea  { cursor: text; }
 
 @media (prefers-reduced-motion: reduce) {
   .xmas-spark { display: none; }
+}
+
+/* ---- Ask AI chat widget ---- */
+.askai-panel { animation: askai-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: bottom right; }
+@keyframes askai-in { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+.askai-dots span { width: 6px; height: 6px; border-radius: 9999px; background: var(--muted); animation: askai-dot 1s infinite ease-in-out; }
+.askai-dots span:nth-child(2) { animation-delay: 0.15s; }
+.askai-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes askai-dot { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .askai-panel, .askai-dots span { animation: none; }
 }
