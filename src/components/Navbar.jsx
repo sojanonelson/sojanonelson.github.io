@@ -12,8 +12,9 @@ const NAV = [
   { to: "contact", label: "Contact" },
 ];
 
-export const RESUME =
-  "https://docs.google.com/document/d/1aMGu3FBezIBM2-T47pFsjeAevgu1P8yl/edit?usp=drivesdk&ouid=115256666664453497913&rtpof=true&sd=true";
+// Resume served from public/ as PDF so browsers show it in a new tab.
+// (public/sojanonelson.docx is the editable source; re-export the PDF after edits.)
+export const RESUME = "/sojanonelson.pdf";
 
 // Which section is on screen, and has the page left the hero?
 const useScrollState = () => {
