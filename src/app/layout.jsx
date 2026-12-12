@@ -1,6 +1,7 @@
 import "./globals.css";
 import "../App.css";
 import { Archivo } from "next/font/google";
+import { SITE_URL, NAME, ROLE, TITLE, DESCRIPTION, SAME_AS, KNOWS_ABOUT, OG_IMAGE } from "../lib/site";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -10,21 +11,57 @@ const archivo = Archivo({
 });
 
 export const metadata = {
-  title: "Sojan | Software engineer",
-  description: "Portfolio of Sojan O Nelson, a Software Developer and Web Developer skilled in React, Node.js, and modern web technologies. Discover projects and connect with Sojan.",
-  keywords: "Sojan, Sojan O Nelson, Software Developer, Web Developer, React, JavaScript, Portfolio",
-  robots: "index, follow",
-  openGraph: {
-    title: "Sojan O Nelson - Software Developer Portfolio",
-    description: "Explore the portfolio of Sojan O Nelson, a skilled Software Developer with expertise in modern web development.",
-    images: [
-      {
-        url: "https://i.ibb.co/dQCwWr0/sqqure.jpg",
-      }
-    ],
-    url: "https://sojanonelson.github.io",
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: `%s | ${NAME}` },
+  description: DESCRIPTION,
+  applicationName: NAME,
+  authors: [{ name: NAME, url: SITE_URL }],
+  creator: NAME,
+  category: "technology",
+  keywords: [
+    "Sojan O Nelson",
+    "Sojan Nelson",
+    "software engineer Bangalore",
+    "full-stack developer",
+    "React developer",
+    "Next.js developer",
+    "Node.js developer",
+    "IoT software engineer",
+    "web application security",
+    "portfolio",
+  ],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: NAME,
+    locale: "en_IN",
+    title: TITLE,
+    description: DESCRIPTION,
+    firstName: "Sojan",
+    lastName: "Nelson",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
 };
 
 export const viewport = {
@@ -34,24 +71,47 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
+  const person = {
+    "@type": "Person",
+    "@id": `${SITE_URL}/#person`,
+    name: NAME,
+    alternateName: "Sojan Nelson",
+    url: SITE_URL,
+    image: `${SITE_URL}/assets/profile.webp`,
+    jobTitle: ROLE,
+    worksFor: { "@type": "Organization", name: "Webyfy IOT Pvt Ltd" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "East West College of Management, Bangalore" },
+    address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" },
+    knowsAbout: KNOWS_ABOUT,
+    sameAs: SAME_AS,
+  };
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sojan O Nelson",
-    "jobTitle": "Software Developer",
-    "url": "https://sojanonelson.github.io",
-    "sameAs": [
-      "https://github.com/sojanonelson",
-      "https://linkedin.com/in/sojanonelson"
-    ]
+    "@graph": [
+      person,
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: NAME,
+        description: DESCRIPTION,
+        inLanguage: "en",
+        publisher: { "@id": `${SITE_URL}/#person` },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE_URL}/#profile`,
+        url: SITE_URL,
+        name: TITLE,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": `${SITE_URL}/#person` },
+      },
+    ],
   };
 
   return (
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
