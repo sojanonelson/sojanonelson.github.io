@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
-import axios from "axios";
+import React, { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Home from "./Home";
 import About from "./About";
 import Project from "./Project";
@@ -15,37 +14,29 @@ import Intro from "./Intro";
 import AskAI from "./AskAI";
 
 const PortfolioView = () => {
-  const router = useRouter();
+  // Deep links (/about/, /projects/ …) open the page at their section, both on
+  // a full load and on client navigation (e.g. from /blog/). usePathname, not
+  // window.location: on client navigation Next.js updates the browser URL only
+  // after this effect runs. The loading intro does not block scrolling.
   const pathname = usePathname();
-  const [viewCount, setViewCount] = useState(null);
-
-  // Visit counter (existing backend on Render)
-  useEffect(() => {
-    const run = async () => {
-      try {
-        await axios.post("https://myportfolio-8gej.onrender.com/increment");
-        const res = await axios.get("https://myportfolio-8gej.onrender.com/count");
-        setViewCount(res.data.count);
-      } catch (error) {
-        console.error("Error fetching or incrementing view count:", error);
-      }
-    };
-    run();
-  }, []);
-
-  // /about/, /projects/ … scroll to their section
   useEffect(() => {
     const sectionId = pathname.replace(/^\/|\/$/g, "");
-    if (sectionId) {
-      const t = setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-      return () => clearTimeout(t);
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!sectionId) return;
+    const t = setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    }, 150);
+    return () => clearTimeout(t);
   }, [pathname]);
 
-  const go = (to) => router.push(to === "home" ? "/" : `/${to}`);
+  // Navbar: scroll within the page. Do not change the route or the URL path:
+  // /projects/ etc. are separate Next.js routes, so router.push or
+  // history.replaceState re-renders the route and Next.js resets the scroll
+  // to the top, which made the links look broken. Section URLs canonicalise
+  // to "/" for SEO, so keeping the current URL loses nothing.
+  const go = (to) => {
+    if (to === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+    else document.getElementById(to)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <div className="site min-h-screen">
@@ -71,7 +62,6 @@ const PortfolioView = () => {
       <footer className="border-t border-[var(--line)]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8 py-8 flex flex-col sm:flex-row gap-3 justify-between text-sm text-[var(--muted)]">
           <p>© {new Date().getFullYear()} Sojan O Nelson. Built with Next.js.</p>
-          {viewCount !== null && <p>{viewCount.toLocaleString()} visits so far</p>}
         </div>
       </footer>
 

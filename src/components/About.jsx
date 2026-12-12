@@ -11,7 +11,7 @@ import {
   SiAmazonwebservices, SiGit, SiDocker, SiLinux, SiVercel, SiRender,
   SiScikitlearn, SiTensorflow,
 } from "react-icons/si";
-import { Boxes, ShieldAlert, Radar, Cpu, Radio } from "lucide-react";
+import { Boxes, ShieldAlert, Radar, Cpu, Radio, ArrowUpRight } from "lucide-react";
 
 // name, logo, brand color (darkened where the official color is too light on white)
 const sk = (name, Icon, color = "var(--ink)") => ({ name, Icon, color });
@@ -134,6 +134,16 @@ const About = () => (
             className="mt-4 w-full max-w-md h-[110px] border-0"
             loading="lazy"
           />
+          <a
+            href="https://tryhackme.com/p/Anubisx"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold accent-t hover:underline underline-offset-4"
+          >
+            View full profile on TryHackMe
+            <ArrowUpRight size={15} aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </div>

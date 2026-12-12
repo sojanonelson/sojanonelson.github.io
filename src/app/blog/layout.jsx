@@ -1,5 +1,5 @@
-// Kept out of the index until the blog API is live in production
-// (the page currently fetches from a localhost API, so crawlers see no posts).
+// Kept out of the index while the blog is an "under development" page:
+// a page with no posts adds nothing for search engines.
 export const metadata = {
   title: "Blog",
   description: "Engineering notes by Sojan O Nelson on web engineering, AI and security.",

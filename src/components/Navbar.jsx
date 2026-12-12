@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X, FileText } from "lucide-react";
 import { ScrollProgress } from "./Motion";
 
@@ -19,30 +20,57 @@ const useScrollState = () => {
   const [active, setActive] = useState("");
   const [pastHero, setPastHero] = useState(false);
 
+  // IntersectionObserver instead of a scroll handler: reading
+  // getBoundingClientRect on every scroll forced a layout (reflow) per frame.
   useEffect(() => {
-    const onScroll = () => {
-      setPastHero(window.scrollY > window.innerHeight * 0.45);
-      const probe = window.innerHeight * 0.35;
-      let current = "";
-      for (const { to } of NAV) {
-        const el = document.getElementById(to);
-        if (el && el.getBoundingClientRect().top <= probe) current = to;
-      }
-      setActive(current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    // Active link = the last nav section whose top is above 35% of the viewport.
+    // Watch a thin band at that line and every page section (Home and
+    // Community too): the section under the line decides, and non-nav
+    // sections map to the nav section before them. Tracking what is under the
+    // line, rather than what has "passed", stays correct on instant jumps
+    // (Home/End keys), where an element going from above to below the
+    // viewport produces no observer callback.
+    const sections = [...document.querySelectorAll("main > section[id]")];
+    const navIds = new Set(NAV.map((n) => n.to));
+    const under = new Set();
+    const activeObs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) under.add(e.target.id);
+          else under.delete(e.target.id);
+        }
+        const idx = sections.findIndex((s) => under.has(s.id));
+        if (idx < 0) return; // line is over the footer: keep the last value
+        const nav = sections.slice(0, idx + 1).reverse().find((s) => navIds.has(s.id));
+        setActive(nav ? nav.id : "");
+      },
+      { rootMargin: "-35% 0px -64% 0px" }
+    );
+    sections.forEach((el) => activeObs.observe(el));
+
+    // Past the hero = scrollY > 45% of the viewport height. A 1px marker at
+    // 45vh from the page top leaves the viewport at exactly that point.
+    const marker = document.createElement("div");
+    marker.setAttribute("aria-hidden", "true");
+    marker.style.cssText = "position:absolute;top:45vh;left:0;width:1px;height:1px;visibility:hidden;pointer-events:none";
+    document.body.appendChild(marker);
+    const heroObs = new IntersectionObserver(([e]) =>
+      setPastHero(!e.isIntersecting && e.boundingClientRect.top < 0)
+    );
+    heroObs.observe(marker);
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      activeObs.disconnect();
+      heroObs.disconnect();
+      marker.remove();
     };
   }, []);
 
   return { active, pastHero };
 };
 
-const Navbar = ({ go }) => {
+// page: which page renders the navbar. "blog" marks the Blog link as current.
+const Navbar = ({ go, page = "home" }) => {
   const { active, pastHero } = useScrollState();
   const [open, setOpen] = useState(false);
 
@@ -93,6 +121,17 @@ const Navbar = ({ go }) => {
                 </li>
               );
             })}
+            <li>
+              <Link
+                href="/blog/"
+                aria-current={page === "blog" ? "page" : undefined}
+                className={`relative inline-block px-4 py-2 rounded-full transition-colors ${
+                  page === "blog" ? "accent-tint font-semibold text-[var(--ink)]" : "text-[var(--muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                Blog
+              </Link>
+            </li>
           </ul>
 
           <div className="flex items-center gap-2">
@@ -135,6 +174,18 @@ const Navbar = ({ go }) => {
                   </button>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/blog/"
+                  onClick={() => setOpen(false)}
+                  aria-current={page === "blog" ? "page" : undefined}
+                  className={`wd-wide block w-full text-left py-4 text-2xl font-extrabold tracking-tight ${
+                    page === "blog" ? "accent-t" : ""
+                  }`}
+                >
+                  Blog
+                </Link>
+              </li>
             </ul>
             <a
               href={RESUME}
