@@ -12,6 +12,7 @@ import Community from "./Community";
 import { ChristmasCursor } from "./Christmas";
 import Navbar from "./Navbar";
 import Intro from "./Intro";
+import AskAI from "./AskAI";
 
 const PortfolioView = () => {
   const router = useRouter();
@@ -75,6 +76,7 @@ const PortfolioView = () => {
       </footer>
 
       <ChristmasCursor />
+      <AskAI />
     </div>
   );
 };
